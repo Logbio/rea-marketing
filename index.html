@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REA: Rule Your Energy | AI Mentor & Mastery</title>
+    <meta name="description" content="Premium AI-powered mentor for high-performers, investors, and masters of their own energy.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+        :root {
+            --bg-dark: #050810;
+            --bg-card: rgba(10, 15, 30, 0.6);
+            --accent-gold: #D4AF37;
+            --accent-gold-bright: #F5DEB3;
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --shadow-gold: rgba(212, 175, 55, 0.15);
+            --blue-glow: rgba(59, 130, 246, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            background: radial-gradient(circle at 50% 0%, #0c1425 0%, #050810 100%);
+        }
+
+        .ambient-light {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, var(--blue-glow) 0%, rgba(0,0,0,0) 80%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            padding: 2.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 0 10px var(--shadow-gold));
+        }
+
+        .logo-text h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .central-logo {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 2rem;
+            position: relative;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(0,0,0,0) 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .central-logo img {
+            width: 100px;
+            filter: drop-shadow(0 0 20px var(--shadow-gold));
+        }
+
+        .hero h2 {
+            font-family: 'Lora', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-style: normal;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: var(--accent-gold);
+        }
+
+        .hero .tagline {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p.desc {
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            color: #000;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 6rem 0 3rem;
+        }
+
+        .section-title h3 {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .pack-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .pack-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .pack-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .pack-card h4 {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold-bright);
+        }
+
+        .pack-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pack-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        footer {
+            margin-top: 8rem;
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: opacity 0.2s;
+        }
+
+        footer a:hover { opacity: 0.7; }
+
+        .lang-switch {
+            background: #0a0f1e;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            outline: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+            padding-right: 2.5rem;
+        }
+
+        .lang-switch:hover {
+            background: #151c2e;
+            box-shadow: 0 0 15px var(--shadow-gold);
+        }
+
+        .lang-switch option {
+            background: #0a0f1e;
+            color: var(--text-primary);
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 3rem; }
+            .central-logo { width: 140px; height: 140px; }
+            .central-logo img { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-light"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-wrapper">
+                <img src="rea-icon.png" alt="REA" class="logo-icon">
+                <div class="logo-text">
+                    <h1>REA</h1>
+                    <p>Rule Your Energy</p>
+                </div>
+            </div>
+            <select class="lang-switch" id="lang-switch">
+                <option value="en">🌐 English</option>
+                <option value="pl">🌐 Polski</option>
+                <option value="de">🌐 Deutsch</option>
+                <option value="es">🌐 Español</option>
+                <option value="fr">🌐 Français</option>
+                <option value="it">🌐 Italiano</option>
+                <option value="pt">🌐 Português</option>
+            </select>
+        </header>
+
+        <section class="hero">
+            <div class="central-logo">
+                <img src="rea-icon.png" alt="REA Central Logo">
+            </div>
+            <h2 id="hero-title">REA: Rule Your Energy</h2>
+            <p class="tagline" id="hero-tagline">Rule your mind or it will rule you.</p>
+            <p class="desc" id="hero-desc">The ultimate energy operating system for modern high-performers. Powered by AI, rooted in ancient wisdom.</p>
+            <a href="mailto:cyfrowykonsultant@gmail.com" class="cta-button" id="cta-text">Enter the Sanctum</a>
+        </section>
+
+        <div class="section-title">
+            <p id="packs-label">Expansion Protocols</p>
+            <h3 id="packs-title">Specialized Activity Packs</h3>
+        </div>
+
+        <div class="packs-grid" id="packs-container">
+            <!-- Packs will be loaded here via JS -->
+        </div>
+
+        <div class="section-title">
+            <p id="security-label">Privacy & Security</p>
+            <h3 id="security-title">How We Protect Your Focus</h3>
+        </div>
+
+        <div class="packs-grid">
+            <div class="pack-card" style="grid-column: span 2;">
+                <span class="pack-icon">🎙️</span>
+                <span class="pack-tag">Permission: RECORD_AUDIO</span>
+                <h4>Voice Interaction Protocol</h4>
+                <p>REA uses voice recording exclusively for your interaction with the AI Mentor (Speech-to-Text). Your audio data is processed in real-time and is NOT permanently stored on our servers.</p>
+            </div>
+            <div class="pack-card">
+                <span class="pack-icon">☁️</span>
+                <span class="pack-tag">Sync: Supabase</span>
+                <h4>Encrypted Sync</h4>
+                <p>All your progress, habits, and energy logs are stored in a secure, encrypted Supabase database, accessible only to you.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 REA: Rule Your Energy. All rights reserved.</p>
+            <p style="margin-top: 1rem;">
+                <a href="privacy.html">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="mailto:cyfrowykonsultant@gmail.com">Support</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const packs = {
+            en: [
+                { id: 'starter', icon: '🚀', title: 'Starter Pack', desc: '14 fundamental activities to master your basics. Always free.', tag: 'Foundation' },
+                { id: 'stoic', icon: '🕯️', title: 'The Stoic Investor', desc: 'Emotional detachment and rational protocols for extreme market cycles.', tag: 'Finance' },
+                { id: 'deep', icon: '🎯', title: 'Deep Work Protocol', desc: 'Radical focus systems to eliminate digital noise and enter flow states.', tag: 'Focus' },
+                { id: 'crypto', icon: '₿', title: 'Crypto Mogul', desc: 'Navigate the frontier with cold logic and advanced mental models.', tag: 'Wealth' }
+            ],
+            pl: [
+                { id: 'starter', icon: '🚀', title: 'Pakiet Startowy', desc: '14 fundamentowych aktywności dla Twojej bazy. Zawsze za darmo.', tag: 'Fundamenty' },
+                { id: 'stoic', icon: '🕯️', title: 'Inwestor Stoicki', desc: 'Dystans emocjonalny i racjonalne protokoły dla cykli rynkowych.', tag: 'Finanse' },
+                { id: 'deep', icon: '🎯', title: 'Protokół Deep Work', desc: 'Radykalne skupienie i eliminacja cyfrowego szumu dla stanu Flow.', tag: 'Skupienie' },
+                { id: 'crypto', icon: '₿', title: 'Kryptowalutowy Mogul', desc: 'Nawiguj po rynkach z zimną logiką i modelami mentalnymi.', tag: 'Bogactwo' }
+            ],
+            de: [
+                { id: 'starter', icon: '🚀', title: 'Starter-Paket', desc: '14 fundamentale Aktivitäten. Immer kostenlos.', tag: 'Grundlagen' },
+                { id: 'stoic', icon: '🕯️', title: 'Der stoische Investor', desc: 'Emotionale Distanz für extreme Marktzyklen.', tag: 'Finanzen' },
+                { id: 'deep', icon: '🎯', title: 'Deep Work Protokoll', desc: 'Radikaler Fokus zur Eliminierung von digitalem Lärm.', tag: 'Fokus' },
+                { id: 'crypto', icon: '₿', title: 'Crypto Mogul', desc: 'Navigieren Sie mit kalter Logik durch die Frontier.', tag: 'Reichtum' }
+            ],
+            es: [
+                { id: 'starter', icon: '🚀', title: 'Pack Inicial', desc: '14 actividades fundamentales. Siempre gratis.', tag: 'Fundación' },
+                { id: 'stoic', icon: '🕯️', title: 'El Inversor Estoico', desc: 'Desapego emocional para ciclos de mercado extremos.', tag: 'Finanzas' },
+                { id: 'deep', icon: '🎯', title: 'Protocolo Deep Work', desc: 'Sistemas de enfoque radical para entrar en estados de flujo.', tag: 'Enfoque' },
+                { id: 'crypto', icon: '₿', title: 'Mogul Crypto', desc: 'Navega la frontera con lógica fría y modelos avanzados.', tag: 'Riqueza' }
+            ],
+            fr: [
+                { id: 'starter', icon: '🚀', title: 'Pack de Départ', desc: '14 activités fondamentales. Toujours gratuit.', tag: 'Fondation' },
+                { id: 'stoic', icon: '🕯️', title: 'L\'Investisseur Stoïque', desc: 'Détachement émotionnel pour les cycles de marché.', tag: 'Finance' },
+                { id: 'deep', icon: '🎯', title: 'Protocole Deep Work', desc: 'Systèmes de concentration radicale pour entrer en flow.', tag: 'Focus' },
+                { id: 'crypto', icon: '₿', title: 'Mogul Crypto', desc: 'Naviguez avec logique et modèles mentaux avancés.', tag: 'Richesse' }
+            ],
+            it: [
+                { id: 'starter', icon: '🚀', title: 'Starter Pack', desc: '14 attività fondamentali. Sempre gratuito.', tag: 'Fondamenta' },
+                { id: 'stoic', icon: '🕯️', title: 'L\'Investitore Stoico', desc: 'Distacco emotivo per cicli di mercato estremi.', tag: 'Finanza' },
+                { id: 'deep', icon: '🎯', title: 'Protocollo Deep Work', desc: 'Sistemi di focus radicale per entrare nel flusso.', tag: 'Focus' },
+                { id: 'crypto', icon: '₿', title: 'Mogul Crypto', desc: 'Naviga la frontiera con logica fredda.', tag: 'Ricchezza' }
+            ],
+            pt: [
+                { id: 'starter', icon: '🚀', title: 'Pack Inicial', desc: '14 atividades fundamentais. Sempre grátis.', tag: 'Fundação' },
+                { id: 'stoic', icon: '🕯️', title: 'O Investidor Estoico', desc: 'Desapego emocional para ciclos de mercado extremos.', tag: 'Finanças' },
+                { id: 'deep', icon: '🎯', title: 'Protocolo Deep Work', desc: 'Sistemas de foco radical para entrar em fluxo.', tag: 'Foco' },
+                { id: 'crypto', icon: '₿', title: 'Mogul Crypto', desc: 'Navegue a fronteira com lógica fria.', tag: 'Riqueza' }
+            ]
+        };
+
+        const trans = {
+            en: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Rule your mind or it will rule you.",
+                heroDesc: "The ultimate energy operating system for modern high-performers. Powered by AI, rooted in ancient wisdom.",
+                cta: "Enter the Sanctum",
+                packsLabel: "Expansion Protocols",
+                packsTitle: "Specialized Activity Packs",
+                securityLabel: "Privacy & Security",
+                securityTitle: "How We Protect Your Focus"
+            },
+            pl: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Rządź swoim umysłem, albo on będzie rządził Tobą.",
+                heroDesc: "System operacyjny energii dla współczesnych ludzi sukcesu. Napędzany przez AI, zakorzeniony w mądrości wieków.",
+                cta: "Wejdź do Sanktuarium",
+                packsLabel: "Protokoły Rozszerzeń",
+                packsTitle: "Specjalistyczne Pakiety Aktywności",
+                securityLabel: "Prywatność i Bezpieczeństwo",
+                securityTitle: "Jak chronimy Twoje skupienie"
+            },
+            de: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Beherrsche deinen Geist, oder er wird dich beherrschen.",
+                heroDesc: "Das ultimative Energie-Betriebssystem für moderne High-Performer. Angetrieben von AI.",
+                cta: "Betritt das Sanktum",
+                packsLabel: "Erweiterungsprotokolle",
+                packsTitle: "Spezialisierte Aktivitätspakete",
+                securityLabel: "Datenschutz & Sicherheit",
+                securityTitle: "Wie wir Ihren Fokus schützen"
+            },
+            es: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Domina tu mente, o ella te dominará a ti.",
+                heroDesc: "El sistema operativo de energía definitivo para el alto rendimiento moderno. Potenciado por AI.",
+                cta: "Entra en el Sanctum",
+                packsLabel: "Protocolos de Expansión",
+                packsTitle: "Packs de Actividades Especializadas",
+                securityLabel: "Privacidad y Seguridad",
+                securityTitle: "Cómo protegemos su enfoque"
+            },
+            fr: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Maîtrisez votre esprit, ou il vous maîtrisera.",
+                heroDesc: "Le système d'exploitation énergétique ultime pour la haute performance moderne. Propulsé par AI.",
+                cta: "Entrez dans le Sanctum",
+                packsLabel: "Protocoles d'Expansion",
+                packsTitle: "Packs d'Activités Spécialisés",
+                securityLabel: "Confidentialité et Sécurité",
+                securityTitle: "Comment nous protégeons votre focus"
+            },
+            it: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Domina la tua mente, o lei dominerà te.",
+                heroDesc: "Il sistema operativo energetico definitivo per le alte prestazioni moderne. Alimentato da AI.",
+                cta: "Entra nel Sanctum",
+                packsLabel: "Protocolli di Espansione",
+                packsTitle: "Pacchetti di Attività Specializzati",
+                securityLabel: "Privacy e Sicurezza",
+                securityTitle: "Come proteggiamo il tuo focus"
+            },
+            pt: {
+                heroTitle: "REA: Rule Your Energy",
+                heroTagline: "Domine sua mente, ou ela dominará você.",
+                heroDesc: "O sistema operacional de energia definitivo para alta performance moderna. Alimentado por AI.",
+                cta: "Entre no Sanctum",
+                packsLabel: "Protocolos de Expansão",
+                packsTitle: "Packs de Atividades Especializadas",
+                securityLabel: "Privacidade e Segurança",
+                securityTitle: "Como protegemos seu foco"
+            }
+        };
+
+        function renderPacks(lang) {
+            const container = document.getElementById('packs-container');
+            const data = packs[lang] || packs.en;
+            container.innerHTML = data.map(pack => `
+                <div class="pack-card">
+                    <span class="pack-icon">${pack.icon}</span>
+                    <span class="pack-tag">${pack.tag}</span>
+                    <h4>${pack.title}</h4>
+                    <p>${pack.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function setLanguage(lang) {
+            const t = trans[lang] || trans.en;
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('hero-tagline').textContent = t.heroTagline;
+            document.getElementById('hero-desc').textContent = t.heroDesc;
+            document.getElementById('cta-text').textContent = t.cta;
+            document.getElementById('packs-label').textContent = t.packsLabel;
+            document.getElementById('packs-title').textContent = t.packsTitle;
+            document.getElementById('security-label').textContent = t.securityLabel;
+            document.getElementById('security-title').textContent = t.securityTitle;
+            renderPacks(lang);
+        }
+
+        document.getElementById('lang-switch').addEventListener('change', (e) => {
+            setLanguage(e.target.value);
+        });
+
+        setLanguage('en');
+    </script>
+</body>
+</html>
